@@ -1,64 +1,154 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Family Members</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-    <script src="supabase.js"></script>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GuidedCare — Family Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="supabase.js"></script>
 </head>
 <body>
 
 <div id="topbar-container"></div>
+<div id="sidebar-container"></div>
 
-<div class="layout">
-    <div id="sidebar-container"></div>
+<main class="content">
 
-    <main class="content">
+  <div class="page-header">
+    <div>
+      <p class="page-eyebrow">Healthcare Management</p>
+      <h1 class="page-title">Family Members</h1>
+    </div>
+    <span class="page-badge">👨‍👩‍👧 Members</span>
+  </div>
 
-        <div class="card" style="background:#e6f4f7;border-left:6px solid #0e4d64;">
-            <h2>👨‍👩‍👧 Family Management</h2>
-            <p>Manage patient details and healthcare records securely.</p>
+  <div class="content-grid left-heavy" style="align-items:start;">
+
+    <!-- Main column -->
+    <div>
+
+      <!-- Add form -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">➕</div>
+            <h2 style="margin:0;">Add Family Member</h2>
+          </div>
+          <span class="info-tag teal">New Profile</span>
         </div>
 
-        <div class="card">
-            <h2>Add Family Member</h2>
-            <input class="input" id="name" placeholder="Name">
-            <input class="input" id="age" placeholder="Age">
-            <input class="input" id="relation" placeholder="Relation">
-            <button class="btn" onclick="addMember()">Add</button>
+        <div class="form-row cols-3">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <div class="input-group">
+              <span class="input-icon">👤</span>
+              <input class="input" id="name" placeholder="e.g. Ravi Kumar" style="margin:0;"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Age</label>
+            <div class="input-group">
+              <span class="input-icon">🎂</span>
+              <input class="input" id="age" placeholder="e.g. 45" type="number" style="margin:0;"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Relation</label>
+            <div class="input-group">
+              <span class="input-icon">🔗</span>
+              <input class="input" id="relation" placeholder="e.g. Spouse, Child" style="margin:0;"/>
+            </div>
+          </div>
         </div>
 
-        <div class="card">
-            <h2>Family List</h2>
-            <div id="familyList"></div>
+        <div style="display:flex;gap:12px;margin-top:18px;">
+          <button class="btn" onclick="addMember()">Add Member</button>
+          <button class="btn btn-ghost" onclick="clearMemberForm()">Clear</button>
         </div>
+      </div>
 
-    </main>
-</div>
+      <!-- Family list -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">👥</div>
+            <h2 style="margin:0;">Family List</h2>
+          </div>
+          <span class="text-muted" id="familyCountLabel" style="font-size:12.5px;font-weight:600;">0 members</span>
+        </div>
+        <div id="familyList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+    </div>
+
+    <!-- Sidebar column -->
+    <div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">📊</div>
+            <h3 style="margin:0;">Family Stats</h3>
+          </div>
+        </div>
+        <div style="text-align:center;padding:16px 0 10px;">
+          <div class="stat-number" id="familyCount" style="font-size:44px;">0</div>
+          <div class="stat-label">Total Members</div>
+        </div>
+        <div class="divider-label" style="margin:12px 0 8px;">Quick Links</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="records.html" class="btn btn-outline" style="width:100%;justify-content:center;">📋 View Medical Records</a>
+          <a href="chat.html" class="btn btn-ghost" style="width:100%;justify-content:center;">🤖 AI Health Chat</a>
+        </div>
+      </div>
+
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+          <span style="font-size:20px;">💡</span>
+          <h3 style="margin:0;font-size:15px;">Tips</h3>
+        </div>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;">
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;align-items:flex-start;">
+            <span style="color:var(--teal);font-weight:800;flex-shrink:0;">✓</span>
+            Add all family members to track health records individually
+          </li>
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;align-items:flex-start;">
+            <span style="color:var(--teal);font-weight:800;flex-shrink:0;">✓</span>
+            Include accurate age for better health recommendations
+          </li>
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;align-items:flex-start;">
+            <span style="color:var(--teal);font-weight:800;flex-shrink:0;">✓</span>
+            Keep profiles updated after each doctor visit
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script>
+function clearMemberForm() {
+  ['name','age','relation'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+</script>
 
 <script>
 Promise.all([
-    fetch('topmenu.html').then(res => res.text()),
-    fetch('sidebar.html').then(res => res.text())
-])
-.then(([topbarData, sidebarData]) => {
-
-    document.getElementById('topbar-container').innerHTML = topbarData;
-    document.getElementById('sidebar-container').innerHTML = sidebarData;
-
-    // AFTER injection initialize behavior
-    initScrollBehavior();
-
-    // Run page functions here
-    checkAuth();
-    loadFamily();
+  fetch('topmenu.html').then(r => r.text()),
+  fetch('sidebar.html').then(r => r.text())
+]).then(([topbarData, sidebarData]) => {
+  document.getElementById('topbar-container').innerHTML = topbarData;
+  document.getElementById('sidebar-container').innerHTML = sidebarData;
+  initScrollBehavior?.();
+  checkAuth?.();
+  loadFamily?.();
 });
 </script>
-
 <script src="script.js"></script>
-
 </body>
-
 </html>

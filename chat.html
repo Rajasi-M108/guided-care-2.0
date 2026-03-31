@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>AI Medical Chat</title>
-    <link rel="stylesheet" href="style.css">
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-    <script src="supabase.js"></script>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GuidedCare — AI Medical Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="supabase.js"></script>
 </head>
-
 <body>
 
 <div id="sidebar-container"></div>
@@ -17,53 +15,143 @@
 
 <main class="content">
 
-    <div class="card">
-
-        <h3>🤖 AI Medical Chat</h3>
-
-        <p style="color:red; font-size:14px;">
-            ⚠️ This chatbot provides general guidance only and is not a substitute for professional medical advice.
-        </p>
-
-        <div id="chatbox" 
-            style="height:300px; overflow-y:auto; border:1px solid #ccc; padding:10px; margin-top:10px;">
-        </div>
-
-        <div style="margin-top:10px; display:flex; gap:10px;">
-            <input 
-                type="text"
-                id="userInput"
-                placeholder="Ask about your symptoms..."
-                style="flex:1; padding:10px; border-radius:6px; border:1px solid #ccc;"
-            >
-
-            <button onclick="sendMessage()" class="btn">
-                Send
-            </button>
-        </div>
-
+  <div class="page-header">
+    <div>
+      <p class="page-eyebrow">AI-Powered Assistance</p>
+      <h1 class="page-title">Medical Chat</h1>
     </div>
+    <span class="page-badge">🤖 Beta</span>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="alert alert--warning">
+    <span class="alert-icon">⚠️</span>
+    <div class="alert-body">
+      <strong>Medical Disclaimer:</strong> This AI assistant provides general health guidance only.
+      It is <strong>not a substitute</strong> for professional medical advice, diagnosis, or treatment.
+      Always consult a qualified healthcare provider for any medical concerns.
+    </div>
+  </div>
+
+  <!-- Main 2-col layout -->
+  <div class="content-grid left-heavy" style="align-items:start;">
+
+    <!-- Chat column -->
+    <div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="chat-container" style="height:460px;border:none;border-radius:0;margin:0;">
+          <div class="chat-header-bar">
+            <div class="feature-icon" style="width:32px;height:32px;font-size:16px;margin:0;border-radius:8px;">🤖</div>
+            <div style="flex:1;">
+              <div style="font-weight:800;font-size:14px;color:var(--heading);">AI Health Assistant</div>
+              <div class="chat-status">
+                <span class="chat-status-dot"></span>
+                Online — General guidance only
+              </div>
+            </div>
+            <span class="info-tag teal">Beta</span>
+          </div>
+
+          <div id="chatbox">
+            <!-- Starter message -->
+            <div class="chat-msg bot">
+              👋 Hello! I'm your AI health assistant. Describe your symptoms or ask me a health question and I'll do my best to help. Remember, I provide general guidance only — always see a doctor for medical decisions.
+            </div>
+          </div>
+
+          <div class="chat-input-row">
+            <input
+              class="input"
+              type="text"
+              id="userInput"
+              placeholder="Describe your symptoms or ask a health question…"
+              onkeydown="if(event.key==='Enter') sendMessage()"
+              style="margin:0;border-radius:var(--r-sm);"
+            />
+            <button class="btn" onclick="sendMessage()">Send ➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar info column -->
+    <div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">ℹ️</div>
+            <h3 style="margin:0;">About This Tool</h3>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="record-item" style="margin:0;">
+            <div class="record-avatar">⚡</div>
+            <div class="record-body">
+              <div class="record-name">Instant Responses</div>
+              <div class="record-meta">AI guidance delivered in seconds, 24/7</div>
+            </div>
+          </div>
+          <div class="record-item" style="margin:0;">
+            <div class="record-avatar">🧠</div>
+            <div class="record-body">
+              <div class="record-name">Symptom Guidance</div>
+              <div class="record-meta">Ask about symptoms, conditions & wellness</div>
+            </div>
+          </div>
+          <div class="record-item" style="margin:0;">
+            <div class="record-avatar">🔒</div>
+            <div class="record-body">
+              <div class="record-name">Private & Secure</div>
+              <div class="record-meta">Your conversations are not stored</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <div class="card-title-icon" style="margin-bottom:12px;">👨‍⚕️</div>
+        <h3 style="margin-bottom:8px;">Need a Real Doctor?</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;line-height:1.6;">
+          For serious concerns, consult a qualified healthcare professional through our video consultation service.
+        </p>
+        <a href="doctor.html" class="btn" style="width:100%;justify-content:center;">Book Video Consultation</a>
+      </div>
+
+      <div class="alert alert--danger" style="margin:0;">
+        <span class="alert-icon">🆘</span>
+        <div class="alert-body">
+          <strong>Emergency?</strong> Call <strong>112</strong> (India) immediately.
+          Do not rely on this chatbot for emergencies.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tips row -->
+  <div class="divider-label">Suggested Topics</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button class="btn btn-outline btn-sm" onclick="document.getElementById('userInput').value='I have a headache and fever'; sendMessage()">Headache & Fever</button>
+    <button class="btn btn-outline btn-sm" onclick="document.getElementById('userInput').value='How do I manage diabetes?'; sendMessage()">Managing Diabetes</button>
+    <button class="btn btn-outline btn-sm" onclick="document.getElementById('userInput').value='I have chest pain'; sendMessage()">Chest Pain</button>
+    <button class="btn btn-outline btn-sm" onclick="document.getElementById('userInput').value='Tips for better sleep'; sendMessage()">Better Sleep</button>
+    <button class="btn btn-outline btn-sm" onclick="document.getElementById('userInput').value='What are symptoms of high blood pressure?'; sendMessage()">Blood Pressure</button>
+  </div>
 
 </main>
 
-<!-- LOAD SIDEBAR + TOPBAR -->
 <script>
 Promise.all([
-    fetch('topmenu.html').then(res => res.text()),
-    fetch('sidebar.html').then(res => res.text())
-])
-.then(([topbarData, sidebarData]) => {
-
-    document.getElementById('topbar-container').innerHTML = topbarData;
-    document.getElementById('sidebar-container').innerHTML = sidebarData;
-
-    initScrollBehavior();
-    checkAuth();
+  fetch('topmenu.html').then(r => r.text()),
+  fetch('sidebar.html').then(r => r.text())
+]).then(([topbarData, sidebarData]) => {
+  document.getElementById('topbar-container').innerHTML = topbarData;
+  document.getElementById('sidebar-container').innerHTML = sidebarData;
+  initScrollBehavior?.();
+  checkAuth?.();
 });
 </script>
-
 <script src="script.js"></script>
 <script src="chat.js"></script>
-
 </body>
 </html>

@@ -1,82 +1,135 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Community Forum</title>
-
-```
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-<script src="supabase.js"></script>
-
-<!-- Same font as family page -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-```
-
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GuidedCare — Community Forum</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="supabase.js"></script>
 </head>
-
 <body>
 
-<!-- Topbar -->
-
 <div id="topbar-container"></div>
-
-<div class="layout">
-
-```
-<!-- Sidebar -->
 <div id="sidebar-container"></div>
 
 <main class="content">
 
-    <!-- Header Card -->
-    <div class="card" style="background:#e6f4f7;border-left:6px solid #0e4d64;">
-        <h2>🌐 Community Forum</h2>
-        <p>Connect, share, and learn from the community.</p>
+  <div class="page-header">
+    <div>
+      <p class="page-eyebrow">GuidedCare Community</p>
+      <h1 class="page-title">Health Forum</h1>
     </div>
+    <span class="page-badge">🌐 Community</span>
+  </div>
 
-    <!-- Create Post -->
-    <div class="card">
-        <h2>Create Post</h2>
-        <input class="input" type="text" id="title" placeholder="Post Title">
-        <textarea class="input" id="content" placeholder="Write your post"></textarea>
-        <button class="btn" id="postBtn">Create Post</button>
-        <p id="errorMsg" class="error"></p>
-    </div>
+  <div class="content-grid left-heavy" style="align-items:start;">
 
-    <!-- Posts Section -->
-    <div class="card">
-        <h2>Recent Posts</h2>
+    <!-- Main column -->
+    <div>
+
+      <!-- Create Post -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">✍️</div>
+            <h2 style="margin:0;">Create a Post</h2>
+          </div>
+          <span class="info-tag teal">Share with Community</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Post Title</label>
+          <div class="input-group">
+            <span class="input-icon">📌</span>
+            <input class="input" type="text" id="title" placeholder="e.g. Tips for managing Type 2 Diabetes" style="margin:0;"/>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label class="form-label">Your Message</label>
+          <textarea class="input" id="content" placeholder="Share your experience, ask a question, or offer advice…" style="min-height:110px;margin:0;"></textarea>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;">
+          <button class="btn" id="postBtn">Publish Post</button>
+          <p id="errorMsg" class="error"></p>
+        </div>
+      </div>
+
+      <!-- Posts -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">📋</div>
+            <h2 style="margin:0;">Recent Posts</h2>
+          </div>
+          <span class="text-muted" style="font-size:12.5px;font-weight:600;">Latest first</span>
+        </div>
         <div id="posts" class="posts-container"></div>
+      </div>
+
     </div>
 
+    <!-- Sidebar column -->
+    <div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">📜</div>
+            <h3 style="margin:0;">Community Guidelines</h3>
+          </div>
+        </div>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;">
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;align-items:flex-start;">
+            <span class="info-tag teal" style="flex-shrink:0;padding:2px 8px;">✓</span>
+            Be respectful and supportive to all members
+          </li>
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;align-items:flex-start;">
+            <span class="info-tag teal" style="flex-shrink:0;padding:2px 8px;">✓</span>
+            Share experiences but avoid diagnosing others
+          </li>
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;align-items:flex-start;">
+            <span class="info-tag teal" style="flex-shrink:0;padding:2px 8px;">✓</span>
+            Do not share personal or sensitive medical data
+          </li>
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;align-items:flex-start;">
+            <span class="info-tag teal" style="flex-shrink:0;padding:2px 8px;">✓</span>
+            Always recommend professional care for serious issues
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-left:4px solid var(--teal);">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+          <span style="font-size:20px;">🤖</span>
+          <h3 style="margin:0;font-size:15px;">Need Medical Advice?</h3>
+        </div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;">
+          For health questions, use our AI assistant for instant guidance or book a doctor consultation.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="chat.html" class="btn" style="width:100%;justify-content:center;">🤖 AI Health Chat</a>
+          <a href="doctor.html" class="btn btn-outline" style="width:100%;justify-content:center;">👨‍⚕️ Talk to Doctor</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </main>
-```
-
-</div>
-
-<!-- Load Topbar + Sidebar -->
 
 <script>
 Promise.all([
-    fetch('topmenu.html').then(res => res.text()),
-    fetch('sidebar.html').then(res => res.text())
-])
-.then(([topbarData, sidebarData]) => {
-
-    document.getElementById('topbar-container').innerHTML = topbarData;
-    document.getElementById('sidebar-container').innerHTML = sidebarData;
-
-    // Initialize shared behavior
-    initScrollBehavior();
-
-    // Optional auth check (if you use it)
-    if (typeof checkAuth === "function") checkAuth();
+  fetch('topmenu.html').then(r => r.text()),
+  fetch('sidebar.html').then(r => r.text())
+]).then(([topbarData, sidebarData]) => {
+  document.getElementById('topbar-container').innerHTML = topbarData;
+  document.getElementById('sidebar-container').innerHTML = sidebarData;
+  initScrollBehavior?.();
+  if (typeof checkAuth === "function") checkAuth();
 });
 </script>
-
 <script src="community.js"></script>
-
 </body>
 </html>

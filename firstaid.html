@@ -1,90 +1,295 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
-    <title>First Aid Assistant</title>
-
-```
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-<script src="supabase.js"></script>
-
-<!-- Same font -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-```
-
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GuidedCare — First Aid Guide</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="supabase.js"></script>
 </head>
-
 <body>
 
-<!-- Topbar -->
-
-<div id="topbar-container"></div>
-
-<div class="layout">
-
-```
-<!-- Sidebar -->
 <div id="sidebar-container"></div>
+<div id="topbar-container"></div>
 
 <main class="content">
 
-    <!-- Header Card -->
-    <div class="card" style="background:#e6f4f7;border-left:6px solid #0e4d64;">
-        <h2>🚑 First Aid Assistant</h2>
-        <p>Select a situation to get immediate help</p>
+  <div class="page-header">
+    <div>
+      <p class="page-eyebrow">Emergency Response</p>
+      <h1 class="page-title">First Aid Guide</h1>
     </div>
+    <span class="page-badge">🚑 Emergency</span>
+  </div>
 
-    <!-- Emergency Options -->
-    <div class="card">
-        <h2>Choose Situation</h2>
+  <!-- Emergency Alert -->
+  <div class="alert alert--danger">
+    <span class="alert-icon">🆘</span>
+    <div class="alert-body">
+      <strong>Life-threatening emergency?</strong> Call emergency services immediately —
+      <strong>112</strong> (National Emergency, India) or <strong>108</strong> (Ambulance).
+      This guide supplements but does not replace professional emergency care.
+    </div>
+  </div>
 
-        <div class="card-grid">
-            <div class="card" onclick="startCase('bleeding')">🩸 Bleeding</div>
-            <div class="card" onclick="startCase('burn')">🔥 Burn</div>
-            <div class="card" onclick="startCase('fracture')">🦴 Fracture</div>
-            <div class="card" onclick="startCase('unconscious')">😵 Unconscious</div>
-            <div class="card" onclick="startCase('choking')">😷 Choking</div>
+  <div class="content-grid left-heavy" style="align-items:start;">
+
+    <!-- Main column -->
+    <div>
+
+      <!-- Category selector -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">🚨</div>
+            <h2 style="margin:0;">Select Emergency Type</h2>
+          </div>
         </div>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">
+          Choose a category below to receive step-by-step first aid guidance.
+        </p>
+        <div class="firstaid-grid">
+          <button class="firstaid-btn" onclick="startCase('bleeding')" id="btn-bleeding">
+            <span class="firstaid-emoji">🩸</span>Bleeding
+          </button>
+          <button class="firstaid-btn" onclick="startCase('burn')" id="btn-burn">
+            <span class="firstaid-emoji">🔥</span>Burns
+          </button>
+          <button class="firstaid-btn" onclick="startCase('fracture')" id="btn-fracture">
+            <span class="firstaid-emoji">🦴</span>Fracture
+          </button>
+          <button class="firstaid-btn" onclick="startCase('unconscious')" id="btn-unconscious">
+            <span class="firstaid-emoji">😵</span>Unconscious
+          </button>
+          <button class="firstaid-btn" onclick="startCase('choking')" id="btn-choking">
+            <span class="firstaid-emoji">😷</span>Choking
+          </button>
+        </div>
+      </div>
+
+      <!-- Question box -->
+      <div id="questionBox" style="display:none;">
+        <p id="questionText"></p>
+        <div id="questionButtons"></div>
+      </div>
+
+      <!-- Guide output -->
+      <div id="guideBox"></div>
+
     </div>
 
-    <!-- Questions -->
-     <!-- <div class="card hidden" id="assessmentCard"></div> -->
-    <div class="card" id="assessmentCard" style="display: none;">
-    <h2>Assessment</h2>
-    <div id="questionBox"></div>
-</div>
+    <!-- Sidebar column -->
+    <div>
 
-    <!-- Guide Output -->
-    <div class="card">
-        <h2>Guidance</h2>
-        <div id="guideBox" class="guide-card"></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <div class="card-title-icon">📞</div>
+            <h3 style="margin:0;">Emergency Numbers</h3>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="record-item" style="margin:0;border-left:3px solid var(--danger);">
+            <div class="record-avatar">🆘</div>
+            <div class="record-body">
+              <div class="record-name" style="font-size:20px;font-weight:800;color:var(--danger);">112</div>
+              <div class="record-meta">National Emergency — India</div>
+            </div>
+          </div>
+          <div class="record-item" style="margin:0;border-left:3px solid var(--teal);">
+            <div class="record-avatar">🚑</div>
+            <div class="record-body">
+              <div class="record-name" style="font-size:20px;font-weight:800;color:var(--teal);">108</div>
+              <div class="record-meta">Free Ambulance Service</div>
+            </div>
+          </div>
+          <div class="record-item" style="margin:0;border-left:3px solid var(--navy);">
+            <div class="record-avatar">🚒</div>
+            <div class="record-body">
+              <div class="record-name" style="font-size:20px;font-weight:800;color:var(--navy);">101</div>
+              <div class="record-meta">Fire Service</div>
+            </div>
+          </div>
+          <div class="record-item" style="margin:0;border-left:3px solid var(--success);">
+            <div class="record-avatar">👮</div>
+            <div class="record-body">
+              <div class="record-name" style="font-size:20px;font-weight:800;color:var(--success);">100</div>
+              <div class="record-meta">Police</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left:4px solid var(--warning);">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+          <span style="font-size:20px;">⚠️</span>
+          <h3 style="margin:0;font-size:15px;">Important Reminders</h3>
+        </div>
+        <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:9px;">
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;">
+            <span style="color:var(--warning);font-weight:800;flex-shrink:0;">!</span>
+            Stay calm and assess the situation before acting
+          </li>
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;">
+            <span style="color:var(--warning);font-weight:800;flex-shrink:0;">!</span>
+            Ensure your own safety before helping others
+          </li>
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;">
+            <span style="color:var(--warning);font-weight:800;flex-shrink:0;">!</span>
+            Call emergency services for serious situations
+          </li>
+          <li style="font-size:13px;color:var(--body);display:flex;gap:8px;">
+            <span style="color:var(--warning);font-weight:800;flex-shrink:0;">!</span>
+            Do not move a person with a possible spinal injury
+          </li>
+        </ul>
+      </div>
+
     </div>
+  </div>
 
 </main>
-```
 
-</div>
+<script>
+function startCase(type) {
+  document.querySelectorAll('.firstaid-btn').forEach(b => b.classList.remove('active'));
+  const activeBtn = document.getElementById('btn-' + type);
+  if (activeBtn) activeBtn.classList.add('active');
 
-<!-- Load Topbar + Sidebar -->
+  const questionBox = document.getElementById("questionBox");
+  const guideBox    = document.getElementById("guideBox");
+
+  questionBox.style.display = "none";
+  guideBox.style.display    = "none";
+  guideBox.innerHTML        = "";
+
+  if (type === "bleeding") {
+    document.getElementById("questionText").textContent = "Is the bleeding severe?";
+    document.getElementById("questionButtons").innerHTML = `
+      <button onclick="bleedingGuide(true)">Yes — Severe Bleeding</button>
+      <button onclick="bleedingGuide(false)">No — Minor Bleeding</button>
+    `;
+    questionBox.style.display = "block";
+    return;
+  }
+
+  const guides = {
+    burn: {
+      title: "🔥 Burn Treatment",
+      steps: [
+        "Cool the burn under cool (not cold) running water for 10–15 minutes",
+        "Do NOT apply ice, butter, toothpaste, or any home remedies",
+        "Cover loosely with a clean, non-fluffy material such as cling film",
+        "Avoid breaking any blisters — they protect against infection",
+        "Seek medical attention for burns larger than 3cm or on face/hands/joints"
+      ],
+      emergency: false
+    },
+    fracture: {
+      title: "🦴 Fracture Care",
+      steps: [
+        "Immobilize the injured limb — do not attempt to straighten or reset it",
+        "Support above and below the fracture site",
+        "Apply a cold pack wrapped in cloth to reduce swelling",
+        "Elevate the limb if possible to reduce swelling",
+        "Seek immediate medical attention — do not delay"
+      ],
+      emergency: true
+    },
+    unconscious: {
+      title: "😵 Unconscious Person",
+      steps: [
+        "Ensure the scene is safe before approaching",
+        "Check responsiveness — tap shoulders and call their name loudly",
+        "Call emergency services (112) immediately",
+        "Open airway: tilt head back, lift chin",
+        "Check for normal breathing for no more than 10 seconds",
+        "If not breathing normally, begin CPR if trained"
+      ],
+      emergency: true
+    },
+    choking: {
+      title: "😷 Choking Emergency",
+      steps: [
+        "Encourage the person to cough forcefully if they can",
+        "Lean them forward and give up to 5 firm back blows between shoulder blades",
+        "Check the mouth after each blow — remove any visible obstruction",
+        "If back blows fail, perform up to 5 abdominal thrusts (Heimlich maneuver)",
+        "Alternate 5 back blows with 5 abdominal thrusts — call 112 if not resolved"
+      ],
+      emergency: true
+    }
+  };
+
+  const g = guides[type];
+  if (g) showSteps(g.title, g.steps, g.emergency);
+}
+
+function bleedingGuide(isSevere) {
+  document.getElementById("questionBox").style.display = "none";
+  if (isSevere) {
+    showSteps("🩸 Severe Bleeding", [
+      "Apply firm, direct pressure immediately with a clean cloth or bandage",
+      "Maintain constant pressure — do NOT lift the cloth; add more on top",
+      "Elevate the injured area above heart level if possible",
+      "Apply a tourniquet 5–8 cm above wound ONLY if bleeding is life-threatening",
+      "Call emergency services (112) immediately and keep the patient warm"
+    ], true);
+  } else {
+    showSteps("🩸 Minor Bleeding", [
+      "Rinse the wound gently with clean running water for 1–2 minutes",
+      "Apply gentle pressure with a clean cloth or gauze until bleeding stops",
+      "Clean the wound with mild antiseptic solution",
+      "Cover with a sterile adhesive bandage or dressing",
+      "Monitor for signs of infection over the next 24–48 hours (redness, swelling, warmth)"
+    ], false);
+  }
+}
+
+function showSteps(title, steps, emergency = false) {
+  const guideBox = document.getElementById("guideBox");
+  guideBox.style.display = "block";
+
+  const stepsHtml = steps.map(s => `<li>${s}</li>`).join('');
+  const emergencyHtml = emergency
+    ? `<p class="warning">⚠️ Seek professional medical help immediately. These steps are interim measures only — do not delay emergency care.</p>`
+    : `<div class="alert alert--success" style="margin-top:18px;margin-bottom:0;">
+         <span class="alert-icon">✅</span>
+         <div class="alert-body">Monitor the situation. If symptoms worsen or do not improve, seek medical attention.</div>
+       </div>`;
+
+  guideBox.innerHTML = `
+    <h2>${title}</h2>
+    <ul>${stepsHtml}</ul>
+    ${emergencyHtml}
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;">
+      <button class="btn btn-ghost btn-sm" onclick="resetGuide()">← Back to Categories</button>
+      <a href="doctor.html" class="btn btn-sm" style="text-decoration:none;">👨‍⚕️ Talk to a Doctor</a>
+    </div>
+  `;
+
+  guideBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetGuide() {
+  document.querySelectorAll('.firstaid-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById("guideBox").style.display    = "none";
+  document.getElementById("questionBox").style.display = "none";
+}
+</script>
 
 <script>
 Promise.all([
-    fetch('topmenu.html').then(res => res.text()),
-    fetch('sidebar.html').then(res => res.text())
-])
-.then(([topbarData, sidebarData]) => {
-
-    document.getElementById('topbar-container').innerHTML = topbarData;
-    document.getElementById('sidebar-container').innerHTML = sidebarData;
-
-    initScrollBehavior();
-
-    if (typeof checkAuth === "function") checkAuth();
+  fetch('topmenu.html').then(r => r.text()),
+  fetch('sidebar.html').then(r => r.text())
+]).then(([topbarData, sidebarData]) => {
+  document.getElementById('topbar-container').innerHTML = topbarData;
+  document.getElementById('sidebar-container').innerHTML = sidebarData;
+  initScrollBehavior?.();
+  checkAuth?.();
 });
 </script>
-
-<script src="firstaid.js"></script>
-
+<script src="script.js"></script>
 </body>
 </html>
